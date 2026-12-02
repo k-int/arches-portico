@@ -1,0 +1,36 @@
+.arches-portico-statement {
+    padding-left: 20px;
+    background-color: #fff;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 50px;
+}
+
+.arches-portico-statement a {
+    color: #337ab7;
+}
+
+ .arches-portico-statement-title {
+    color: #2c3647;
+    margin-top: 25px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+ h2.arches-portico-statement-title {
+    font-size: 2.0rem;
+    margin-bottom: 15px;
+}
+
+ .arches-portico-statement-description
+.arches-portico-statement li {
+    font-size: 14px;
+    color: #2c3647;
+    font-weight: 500;
+}
+
+.plugin-main {
+    overflow: auto;
+    background-color: #fff;
+}
