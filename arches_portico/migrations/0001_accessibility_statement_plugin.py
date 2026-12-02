@@ -51,6 +51,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ("models", "11499_add_editlog_resourceinstance_idx"),
+        ("guardian", "0002_generic_permissions_index"),
     ]
 
     operations = [
