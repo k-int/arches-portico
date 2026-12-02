@@ -1,4 +1,3 @@
-
 from django.db import migrations
 from arches.app.utils.permission_backend import assign_perm, remove_perm
 from django.contrib.auth.models import Group
@@ -27,9 +26,7 @@ def add_accessibility_plugin(apps, schema_editor):
 
     guest_group = Group.objects.get(name="Guest")
 
-    accessibility_plugin = Plugin.objects.get(
-        pk="8688eaf9-3605-4384-823c-d01c0d210f82"
-    )
+    accessibility_plugin = Plugin.objects.get(pk="8688eaf9-3605-4384-823c-d01c0d210f82")
 
     assign_perm("view_plugin", guest_group, accessibility_plugin)
 
@@ -39,9 +36,7 @@ def remove_accessibility_plugin(apps, schema_editor):
     Plugin = apps.get_model("models", "Plugin")
     guest_group = Group.objects.get(name="Guest")
 
-    accessibility_plugin = Plugin.objects.get(
-        pk="8688eaf9-3605-4384-823c-d01c0d210f82"
-    )
+    accessibility_plugin = Plugin.objects.get(pk="8688eaf9-3605-4384-823c-d01c0d210f82")
 
     remove_perm("view_plugin", guest_group, accessibility_plugin)
 
