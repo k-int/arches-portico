@@ -244,3 +244,9 @@ section.app-info-block:nth-of-type(even){
     color: white;
     font-size: 0.9rem;
 }
+
+.app-footer-arches-link:hover,
+.app-footer-arches-link:focus{
+    color: white;
+    text-decoration: underline;
+}
