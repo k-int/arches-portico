@@ -240,9 +240,21 @@ section.app-info-block:nth-of-type(even){
     font-size: 0.9rem;
 }
 
+.app-footer-arches-col {
+    text-align: right;
+}
+
 .app-footer-arches-link{
+    display: inline-block;
+    width: auto;
     color: white;
     font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .app-footer-arches-col {
+        text-align: left;
+    }
 }
 
 .app-footer-arches-link:hover,
