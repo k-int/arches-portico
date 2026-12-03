@@ -1,8 +1,11 @@
+body {
+    font-family: "Trebuchet MS", Helvetica, Arial, sans-serif;
+}
+
 .v5-splash-navbar{
     height: 115px;
-    background-color: rgba(0, 60, 105, 1);
+    background-color: rgba(0, 60, 105, 0.7);
     transition: background-color 0.3s ease;
-    border-bottom: 5px solid #bed600;
 }
 
 .v5-splash-navbar.is-scrolled {
@@ -58,6 +61,7 @@ h1{
 
 .contact-info-list {
     margin-top: 30px;
+    padding: 0;
 }
 
 .contact-info-list li{
@@ -67,40 +71,89 @@ h1{
     list-style-type: none
 }
 
-.slide-caption{
-    text-align: center;
-    bottom: 40%;
-    left: 50%;
-    transform: translateX(-50%);
+.home-slider {
+    height: 100vh;
 }
 
-.slide-caption h2 {
-    font-size: 2rem;
+.slide-img-container {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    height: 100vh;
+    padding-top: 130px;
+    padding-bottom: calc(10vh + 70px);
+}
+
+.slide-img-container img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-caption,
+.slide-img-attribution {
+    /* overrides the position attributes from core */
+    position: relative; 
+    z-index: 1;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    max-width: 90%;
+    text-align: center;
+}
+
+.slide-caption {
+    margin-top: auto;
+    margin-bottom: clamp(10px, 4vh, 50px);
+}
+
+.slide-img-attribution {
+    margin-bottom: auto;
+}
+
+@media screen and (max-height: 819px) {
+    .slide-caption,
+    .slide-img-attribution {
+        display: block;
+    }
+}
+
+.slide-caption h1 {
+    font-size: clamp(2rem, 8vh, 3.5rem);
+}
+
+.app-info-block.intro-section .slide-caption h2 {
+    font-size: clamp(1.4rem, 5vh, 2.25rem);
 }
 
 .slide-caption p {
-    font-size: 1rem;
+    font-size: clamp(0.9rem, 2.4vh, 1.15rem);
 }
 
-.slide-img-container{
-    height: auto;
-    position: relative;
-    max-height: 100vh; 
+.slide-img-attribution {
+    font-size: clamp(0.85rem, 2.2vh, 1rem);
 }
 
-.slide-img-container img{
-    height: auto;
-    width: 100vw; 
+@media screen and (max-height: 640px) {
+    .slide-img-container {
+        padding-bottom: 50px;
+    }
 }
 
-
-.slide-img-attribution{
-    font-size: 1rem;
-    position: absolute;
-    bottom: 30%;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
+.slick-autoplay-toggle-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    background: #003c69;
+    opacity: 1;
 }
 
 .app-info-block{
@@ -108,9 +161,74 @@ h1{
     padding: 70px 70px;
 }
 
+.section-divider{
+    height: 50px;
+    background-color: rgba(0, 60, 105, 1);
+}
+
+.app-info-block:nth-child(even){
+    background: none;
+}
+
+section.app-info-block:nth-of-type(even){
+    background: #f8f8f8;
+}
+
+.search-icons{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.search-icon{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 350px;
+}
+
+.search-icons img{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.search-icon-title{
+    margin-top: 10px;
+    font-size: 1rem;
+    text-align: center;
+}
+
 .app-info-block-text{
     margin-top: 30px;
     font-size: 1rem;
+}
+
+.app-info-block a {
+    color: #23527c;
+}
+
+.app-info-notice {
+    margin-top: 30px;
+    padding: 15px 20px;
+    background: #eaf1f7;
+    border-left: 6px solid #003c69;
+    text-align: left;
+}
+
+.app-info-notice-title {
+    margin: 0 0 8px;
+    color: #003c69;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.app-info-notice-text {
+    margin: 0;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.5;
 }
 
 .copyright-container{
@@ -122,7 +240,25 @@ h1{
     font-size: 0.9rem;
 }
 
+.app-footer-arches-col {
+    text-align: right;
+}
+
 .app-footer-arches-link{
+    display: inline-block;
+    width: auto;
     color: white;
     font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .app-footer-arches-col {
+        text-align: left;
+    }
+}
+
+.app-footer-arches-link:hover,
+.app-footer-arches-link:focus{
+    color: white;
+    text-decoration: underline;
 }
