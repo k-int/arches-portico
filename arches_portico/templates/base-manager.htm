@@ -1,0 +1,7 @@
+{% extends "base-manager.htm" %}
+{% load render_bundle from webpack_loader %}
+
+{% block css %}
+    {{ block.super }}
+    {% render_bundle 'css/accessibility-statement' 'css' %}
+{% endblock css %}
