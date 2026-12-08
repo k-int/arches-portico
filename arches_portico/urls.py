@@ -12,7 +12,7 @@ urlpatterns = [
         "escc-os-basemap/<str:layer>/<int:z>/<int:x>/<int:y>.png",
         PorticoBasemaps.as_view(),
         name="escc-os-basemap",
-    )
+    ),
 ]
 
 # Ensure Arches core urls are superseded by project-level urls
