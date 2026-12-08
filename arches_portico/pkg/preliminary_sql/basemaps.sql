@@ -1,6 +1,6 @@
 -- Remove sources and layers to begin, so we can update without conflicts
-DELETE FROM map_sources WHERE name IN ('os_map_leisure', 'os_map_light', 'os_map_outdoor', 'os_map_road');
-DELETE FROM map_layers WHERE maplayerid in ('290d5beb-a49e-4c54-80c1-f6f9a04d1e9d', '1a659606-d98d-421f-8bdf-968e0b194c3e', '18ff606e-9a02-4dfe-b70f-58cae1c80a83', 'c00bb9af-ed8e-4c59-bff4-a79972b31aaf');
+DELETE FROM map_sources WHERE name IN ('os_map_leisure', 'os_map_light', 'os_map_outdoor', 'os_map_road', 'openstreetmap');
+DELETE FROM map_layers WHERE maplayerid in ('290d5beb-a49e-4c54-80c1-f6f9a04d1e9d', '1a659606-d98d-421f-8bdf-968e0b194c3e', '18ff606e-9a02-4dfe-b70f-58cae1c80a83', 'c00bb9af-ed8e-4c59-bff4-a79972b31aaf', 'fd545f67-37d5-4775-83ae-b1337f3db9b9');
 
 INSERT INTO map_sources(name, source)
 VALUES ('os_map_leisure', '{"type": "raster", "tiles": ["/escc-os-basemap/leisure/{z}/{x}/{y}.png"], "tileSize": 256}');
@@ -70,12 +70,12 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            );
 
 INSERT INTO map_sources(name, source) 
-VALUES ('open-street-map', '{"type": "raster", "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], "maxzoom": 18, "tileSize": 256, "attribution": "&copy; <a ref='https://openstreetmap.org/copyright'>OpenStreetMap contributors</a>"}')
+VALUES ('openstreetmap', '{"type": "raster", "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], "maxzoom": 18, "tileSize": 256, "attribution": "&copy; <a ref=''https://openstreetmap.org/copyright''>OpenStreetMap contributors</a>"}');
 
 INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, activated, addtomap, searchonly, sortorder, ispublic)
    VALUES ('fd545f67-37d5-4775-83ae-b1337f3db9b9', 
            'OpenStreetMap', 
-           '[{"id": "OpenStreetMap", "type": "raster", "source": "open-street-map"}]', 
+           '[{"id": "OpenStreetMap", "type": "raster", "source": "openstreetmap"}]', 
            FALSE,
            'fa fa-globe',
            TRUE,
