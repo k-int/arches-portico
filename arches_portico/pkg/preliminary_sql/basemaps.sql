@@ -70,7 +70,7 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            );
 
 INSERT INTO map_sources(name, source) 
-VALUES ('openstreetmap', '{"type": "raster", "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], "maxzoom": 18, "tileSize": 256, "attribution": "&copy; <a ref=''https://openstreetmap.org/copyright''>OpenStreetMap contributors</a>"}');
+VALUES ('openstreetmap', '{"type": "raster", "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], "maxzoom": 18, "tileSize": 256, "attribution": "&copy; <a href=''https://openstreetmap.org/copyright''>OpenStreetMap contributors</a>"}');
 
 INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, activated, addtomap, searchonly, sortorder, ispublic)
    VALUES ('fd545f67-37d5-4775-83ae-b1337f3db9b9', 
