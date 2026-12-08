@@ -15,7 +15,7 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            FALSE,
            FALSE,
            0,
-           TRUE
+           FALSE
            );
 
 
@@ -32,7 +32,7 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            FALSE,
            FALSE,
            0,
-           TRUE
+           FALSE
            );
 
 
@@ -49,7 +49,7 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            FALSE,
            FALSE,
            0,
-           TRUE
+           FALSE
            );
 
 
@@ -66,7 +66,7 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            FALSE,
            FALSE,
            0,
-           TRUE
+           FALSE
            );
 
 INSERT INTO map_sources(name, source) 
