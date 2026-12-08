@@ -32,8 +32,10 @@ class PorticoBasemaps(View):
                 headers=headers,
                 timeout=10,
             )
-            return HttpResponse(response.content, content_type="image/png")
 
         except requests.RequestException:
             return HttpResponse(status=503)
 
+        if response.status_code != 200:
+            return HttpResponse(status=response.status_code)
+        return HttpResponse(response.content, content_type="image/png")
