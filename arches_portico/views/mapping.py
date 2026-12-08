@@ -1,9 +1,12 @@
 from django.views.generic import View
 from django.http import HttpResponse, HttpResponseBadRequest, Http404
+from django.conf import settings
 import requests
+import logging
 
 from arches.app.utils.permission_backend import user_can_read_map_layers
-from arches_portico.settings import OS_API_KEY
+
+logger = logging.getLogger(__name__)
 
 
 class PorticoBasemaps(View):
@@ -23,9 +26,14 @@ class PorticoBasemaps(View):
         if maplayerid not in readable:
             raise Http404()
 
+        api_key = getattr(settings, "OS_API_KEY", None)
+        if not api_key:
+            logger.warning("OS_API_KEY is not set.")
+            return HttpResponse(status=503)
+
         try:
             url = f"https://api.os.uk/maps/raster/v1/zxy/{os_layer}/{z}/{x}/{y}.png"
-            headers = {"key": OS_API_KEY}
+            headers = {"key": api_key}
 
             response = requests.get(
                 url,
