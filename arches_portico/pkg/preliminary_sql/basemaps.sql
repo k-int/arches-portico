@@ -63,7 +63,7 @@ INSERT INTO map_layers(maplayerid, name, layerdefinitions, isoverlay, icon, acti
            FALSE,
            'fa fa-globe',
            TRUE,
-           FALSE,
+           TRUE,
            FALSE,
            0,
            FALSE
