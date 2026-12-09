@@ -18,7 +18,6 @@ arches_portico/export_deliverables
 arches_portico/cantaloupe/*
 arches_portico/staticfiles
 arches_portico/media/packages
-arches_portico/media/build/*
 arches_portico/media/build/
 arches_portico/uploadedfiles/*
 arches_portico/settings_local.py
