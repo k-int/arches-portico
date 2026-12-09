@@ -665,7 +665,16 @@
         </skos:member>
 </skos:Collection>
 
+<!-- New conceptschemes and collections bespoke to Portico -->
+
 <!-- ESCC HLC Pattern -->
+<skos:ConceptScheme rdf:about="http://localhost:8000/fe9210b6-cc46-4f6c-8986-0dfc8e7898fe">
+	<dcterms:title xml:lang="en">{"id": "35129e67-681a-46d6-aa1d-07b2a5e4cd4c", "value": "ESCC HLC Pattern"}</dcterms:title>
+</skos:ConceptScheme>
+<skos:Collection rdf:about="http://localhost:8000/71db7320-9a64-4ad2-b225-190dc130a297">
+	<skos:prefLabel xml:lang="en">{"id": "9534cc0d-2905-4e9a-9dcb-21a86f2af66e", "value": "ESCC HLC Pattern"}</skos:prefLabel>
+</skos:Collection>
+
 <skos:ConceptScheme rdf:about="http://localhost:8000/fe9210b6-cc46-4f6c-8986-0dfc8e7898fe">
 	<skos:hasTopConcept>
 		<skos:Concept rdf:about="http://localhost:8000/0ea92f69-d9dc-4a71-b097-5bff3951f4d1">
@@ -738,6 +747,13 @@
 
 <!-- ESCC HLC Parcel -->
 <skos:ConceptScheme rdf:about="http://localhost:8000/7b6a055b-e87f-42d6-a0f1-f74e3df67a0d">
+	<dcterms:title xml:lang="en">{"id": "fe5b89dd-e429-44a9-b149-5a1121d870af", "value": "ESCC HLC Parcel"}</dcterms:title>
+</skos:ConceptScheme>
+<skos:Collection rdf:about="http://localhost:8000/8ba9e1d2-aaa7-4052-a00f-d299f2dd02d5">
+	<skos:prefLabel xml:lang="en">{"id": "90830402-60ba-414c-bef6-68651dcd1549", "value": "ESCC HLC Parcel"}</skos:prefLabel>
+</skos:Collection>
+
+<skos:ConceptScheme rdf:about="http://localhost:8000/7b6a055b-e87f-42d6-a0f1-f74e3df67a0d">
 	<skos:hasTopConcept>
 		<skos:Concept rdf:about="http://localhost:8000/0d987399-1c46-422f-b49f-17953dc1694d">
 			<skos:prefLabel xml:lang="en">{&quot;id&quot;: &quot;35d5ce1f-576e-436b-a0b4-738bfbc9e6e2&quot;, &quot;value&quot;: &quot;Large&quot;}</skos:prefLabel>
@@ -809,6 +825,13 @@
 
 <!-- ESCC HLC Boundary -->
 <skos:ConceptScheme rdf:about="http://localhost:8000/c85e1d3a-a1dd-4176-bb97-32e242bcc322">
+	<dcterms:title xml:lang="en">{"id": "6921deec-5535-4d2d-bd8b-b82a9ff864be", "value": "ESCC HLC Boundary"}</dcterms:title>
+</skos:ConceptScheme>
+<skos:Collection rdf:about="http://localhost:8000/5abb9c85-3ef5-4c46-96bf-fdafc7ffec1a">
+	<skos:prefLabel xml:lang="en">{"id": "eea276c9-8550-4b9d-924c-44da9561e341", "value": "ESCC HLC Boundary"}</skos:prefLabel>
+</skos:Collection>
+
+<skos:ConceptScheme rdf:about="http://localhost:8000/c85e1d3a-a1dd-4176-bb97-32e242bcc322">
 	<skos:hasTopConcept>
 		<skos:Concept rdf:about="http://localhost:8000/d4afdac2-2ba4-48d7-bec8-7c08e0a186b4">
 			<skos:prefLabel xml:lang="en">{&quot;id&quot;: &quot;2b3bcb33-aecf-4c0c-a882-fae2e03d2063&quot;, &quot;value&quot;: &quot;Balk&quot;}</skos:prefLabel>
@@ -879,6 +902,13 @@
 </skos:Collection>
 
 <!-- ESCC HLC Dominant/Secondary -->
+<skos:ConceptScheme rdf:about="http://localhost:8000/487f7c6d-d751-40b7-8853-7cbdac5eb60e">
+	<dcterms:title xml:lang="en">{"id": "e96eedcc-f2e2-4c8e-bdb5-476a0a6dcc31", "value": "ESCC HLC Dominant/Secondary"}</dcterms:title>
+</skos:ConceptScheme>
+<skos:Collection rdf:about="http://localhost:8000/be2252cd-72d7-4c64-a8a2-879faa153032">
+	<skos:prefLabel xml:lang="en">{"id": "4da676f8-5f88-4116-b7d7-63553c8fd3c5", "value": "ESCC HLC Dominant/Secondary"}</skos:prefLabel>
+</skos:Collection>
+
 <skos:ConceptScheme rdf:about="http://localhost:8000/487f7c6d-d751-40b7-8853-7cbdac5eb60e">
 	<skos:hasTopConcept>
 		<skos:Concept rdf:about="http://localhost:8000/d7566fe5-2161-4a50-9bac-b83312db571e">
@@ -964,6 +994,13 @@
 </skos:Collection>
 
 <!-- ESCC HLC Boundary Change -->
+<skos:ConceptScheme rdf:about="http://localhost:8000/4576e147-2ba4-4b3e-9a0b-eca85ed6ec4f">
+	<dcterms:title xml:lang="en">{"id": "b0ee588c-daa8-4859-8179-5067d7b57738", "value": "ESCC HLC Boundary Change"}</dcterms:title>
+</skos:ConceptScheme>
+<skos:Collection rdf:about="http://localhost:8000/ceeaf3a0-110b-46f9-b548-ab2e133c57e8">
+	<skos:prefLabel xml:lang="en">{"id": "2b1956e0-f9ae-43b0-8c6e-800bf73a48b8", "value": "ESCC HLC Boundary Change"}</skos:prefLabel>
+</skos:Collection>
+
 <skos:ConceptScheme rdf:about="http://localhost:8000/4576e147-2ba4-4b3e-9a0b-eca85ed6ec4f">
 	<skos:hasTopConcept>
 		<skos:Concept rdf:about="http://localhost:8000/fd67f438-7011-4ada-917b-7f1c4b463d33">

@@ -7,6 +7,13 @@
 <!-- Concepts for consultation letter templates -->
  
 <skos:ConceptScheme rdf:about="http://localhost:8000/7ae7638d-6cd9-4974-958a-afccbdebc6a3">
+	<dcterms:title xml:lang="en">{"id": "cface1d8-7b46-44ec-b532-1fa5aa5ec4a6", "value": "ESCC Letters"}</dcterms:title>
+</skos:ConceptScheme>
+<skos:Collection rdf:about="http://localhost:8000/d5529670-c83c-46a6-8c1f-43eb6e458657">
+	<skos:prefLabel xml:lang="en">{"id": "b63e2274-dfba-459d-bb9a-18c6ccfe8b71", "value": "ESCC Letters"}</skos:prefLabel>
+</skos:Collection>
+
+<skos:ConceptScheme rdf:about="http://localhost:8000/7ae7638d-6cd9-4974-958a-afccbdebc6a3">
 	<skos:hasTopConcept>
 		<skos:Concept rdf:about="http://localhost:8000/4fb3f777-1be4-491f-84ba-5a4decbc867e">
 			<skos:prefLabel xml:lang="en">{&quot;id&quot;: &quot;a56e7be2-8629-4b55-9f90-e42eb3de497e&quot;, &quot;value&quot;: &quot;Blank Adviser&quot;}</skos:prefLabel>
