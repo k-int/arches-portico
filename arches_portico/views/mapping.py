@@ -14,8 +14,16 @@ class PorticoBasemaps(View):
         "leisure": ("Leisure_27700", "290d5beb-a49e-4c54-80c1-f6f9a04d1e9d"),
         "outdoor": ("Outdoor_3857", "18ff606e-9a02-4dfe-b70f-58cae1c80a83"),
         "light": ("Light_3857", "1a659606-d98d-421f-8bdf-968e0b194c3e"),
-        "road": ("Road_3857", "c00bb9af-ed8e-4c59-bff4-a79972b31aaf"),
+        "road": ("Road_27700", "c00bb9af-ed8e-4c59-bff4-a79972b31aaf"),
     }
+    WMS_LAYERS = {"leisure", "road"}
+    WEB_MERCATOR_HALF_WIDTH = 20037508.342789244
+
+    def tile_bbox_3857(self, z, x, y):
+        tile_size = 2 * self.WEB_MERCATOR_HALF_WIDTH / (2**z)
+        minx = -self.WEB_MERCATOR_HALF_WIDTH + x * tile_size
+        maxy = self.WEB_MERCATOR_HALF_WIDTH - y * tile_size
+        return minx, maxy - tile_size, minx + tile_size, maxy
 
     def get(self, request, layer, z, x, y):
         if layer not in self.LAYERS:
@@ -26,30 +34,30 @@ class PorticoBasemaps(View):
         if maplayerid not in readable:
             raise Http404()
 
-        if layer == "leisure":
-            geoserver_url = getattr(settings, "GEOSERVER_URL", None)
-            workspace = getattr(settings, "GEOSERVER_BASEMAP_WORKSPACE", None)
-            user = getattr(settings, "GEOSERVER_USER", None)
-            password = getattr(settings, "GEOSERVER_PASSWORD", None)
-            if not all((geoserver_url, workspace, user, password)):
+        if layer in self.WMS_LAYERS:
+            url = getattr(settings, "BASEMAP_WMS_URL", None)
+            layer_prefix = getattr(settings, "BASEMAP_WMS_LAYER_PREFIX", None)
+            user = getattr(settings, "BASEMAP_WMS_USER", None)
+            password = getattr(settings, "BASEMAP_WMS_PASSWORD", None)
+            if not all((url, layer_prefix, user, password)):
                 logger.warning(
-                    "GEOSERVER_URL, GEOSERVER_BASEMAP_WORKSPACE, GEOSERVER_USER "
-                    "or GEOSERVER_PASSWORD is not set."
+                    "BASEMAP_WMS_URL, BASEMAP_WMS_LAYER_PREFIX, BASEMAP_WMS_USER "
+                    "or BASEMAP_WMS_PASSWORD is not set."
                 )
                 return HttpResponse(status=503)
 
-            url = f"{geoserver_url.rstrip('/')}/gwc/service/wmts"
             params = {
-                "SERVICE": "WMTS",
-                "REQUEST": "GetTile",
-                "VERSION": "1.0.0",
-                "LAYER": f"{workspace}:{os_layer}",
-                "STYLE": "",
-                "TILEMATRIXSET": "EPSG:900913",
-                "TILEMATRIX": f"EPSG:900913:{z}",
-                "TILECOL": x,
-                "TILEROW": y,
+                "SERVICE": "WMS",
+                "REQUEST": "GetMap",
+                "VERSION": "1.1.1",
+                "LAYERS": f"{layer_prefix}:{os_layer}",
+                "STYLES": "",
+                "SRS": "EPSG:3857",
+                "BBOX": ",".join(str(v) for v in self.tile_bbox_3857(z, x, y)),
+                "WIDTH": 256,
+                "HEIGHT": 256,
                 "FORMAT": "image/png",
+                "TRANSPARENT": "true",
             }
 
             headers = {}
@@ -83,12 +91,13 @@ class PorticoBasemaps(View):
         if response.status_code == 200 and content_type.startswith("image/"):
             return HttpResponse(response.content, content_type=content_type)
 
-        if layer == "leisure":
-            if response.status_code == 400 and "TileOutOfRange" in response.text:
+        if layer in self.WMS_LAYERS:
+            # Tiles far outside GB fail to reproject instead of returning blank
+            if "Error rendering coverage" in response.text:
                 return HttpResponse(status=404)
 
             logger.warning(
-                "GeoServer returned %s (%s) for %s tile %s/%s/%s",
+                "Basemap WMS returned %s (%s) for %s tile %s/%s/%s",
                 response.status_code,
                 content_type,
                 os_layer,
