@@ -209,6 +209,18 @@ section.app-info-block:nth-of-type(even){
     color: #23527c;
 }
 
+.app-info-video {
+    max-width: 960px;
+    margin: 30px auto 0;
+}
+
+.app-info-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #000;
+}
+
 .app-info-notice {
     margin-top: 30px;
     padding: 15px 20px;
