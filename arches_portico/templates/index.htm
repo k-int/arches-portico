@@ -311,6 +311,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
                         <div class="app-info-video">
                             <video controls preload="metadata" playsinline aria-labelledby="video-guide-title">
                                 <source src="{% webpack_static 'landing/videos/Arches_How_To_Video_Compressed.mp4' %}" type="video/mp4">
+                                <track kind="captions" src="{% webpack_static 'landing/videos/video_captions.vtt' %}" srclang="en" label="English">
                                 <p>
                                     {% trans "Your browser cannot play this video." %}
                                     <a href="{% webpack_static 'landing/videos/Arches_How_To_Video_Compressed.mp4' %}">{% trans "Download the HER video guide (MP4, 25 MB)" %}</a>
